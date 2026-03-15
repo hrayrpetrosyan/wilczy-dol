@@ -6,14 +6,13 @@ import { getTranslations, t } from '@/lib/translations'
 import { DEFAULT_LOCALE } from '@/lib/translations'
 import { SetHtmlLang } from '@/components/SetHtmlLang'
 import { PasswordGate } from '@/components/PasswordGate'
+import { LocaleProvider } from '@/lib/LocaleContext'
 
 const newsreader = Newsreader({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-newsreader',
 })
-
-export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: t(getTranslations(DEFAULT_LOCALE), 'meta.homeTitle'),
@@ -33,7 +32,11 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <SetHtmlLang />
         </Suspense>
-        <PasswordGate>{children}</PasswordGate>
+        <PasswordGate>
+          <Suspense fallback={null}>
+            <LocaleProvider>{children}</LocaleProvider>
+          </Suspense>
+        </PasswordGate>
       </body>
     </html>
   )
